@@ -13,9 +13,19 @@ const parseBoolean = (value, fallback) => {
   return value === "true"
 }
 
+const parseClientOrigins = () => {
+  const primary = process.env.CLIENT_URL ?? "http://localhost:5173"
+  const extras = (process.env.CLIENT_URLS ?? "")
+    .split(",")
+    .map((value) => value.trim())
+    .filter(Boolean)
+  return [...new Set([primary, ...extras])]
+}
+
 export const env = {
   port: parseNumber(process.env.PORT, 5000),
   clientUrl: process.env.CLIENT_URL ?? "http://localhost:5173",
+  clientOrigins: parseClientOrigins(),
   mongoUri: process.env.MONGO_URI ?? "",
   ollamaBaseUrl: process.env.OLLAMA_BASE_URL ?? "http://127.0.0.1:11434",
   ollamaModel: process.env.OLLAMA_MODEL ?? "qwen2.5:7b-instruct",

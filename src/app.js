@@ -6,7 +6,7 @@ import chatRoutes from "./routes/chatRoutes.js"
 
 export function createApp() {
   const app = express()
-  const allowedOrigins = new Set([env.clientUrl, "http://127.0.0.1:5173"])
+  const allowedOrigins = new Set([...env.clientOrigins, "http://127.0.0.1:5173"])
 
   app.use(
     cors({
